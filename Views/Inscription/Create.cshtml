@@ -1,0 +1,134 @@
+@model WebAppInscription.Models.Inscription
+
+@{
+    ViewData["Title"] = "Nouvelle Inscription";
+    var etudiants = ViewBag.Etudiants as List<Etudiant>;
+    var anneesScolaires = ViewBag.AnneesScolaires as List<AnneeScolaire>;
+    var classes = ViewBag.Classes as List<Classe>;
+}
+
+<div class="container-fluid">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">
+            <i class="fas fa-plus-circle text-success"></i> @ViewData["Title"]
+        </h1>
+        <a asp-action="Index" class="btn btn-secondary">
+            <i class="fas fa-arrow-left"></i> Retour à la liste
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Remplissez le formulaire</h6>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create" id="inscriptionForm">
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="Date" class="control-label font-weight-bold"></label>
+                                    <input asp-for="Date" class="form-control" />
+                                    <span asp-validation-for="Date" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="Montant" class="control-label font-weight-bold"></label>
+                                    <div class="input-group">
+                                        <input asp-for="Montant" class="form-control" />
+                                        <div class="input-group-append">
+                                            <span class="input-group-text">FCFA</span>
+                                        </div>
+                                    </div>
+                                    <span asp-validation-for="Montant" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label asp-for="EtudiantId" class="control-label font-weight-bold"></label>
+                            <select asp-for="EtudiantId" class="form-control select2">
+                                <option value="">-- Sélectionner un étudiant --</option>
+                                @if (etudiants != null)
+                                {
+                                    @foreach (var etudiant in etudiants)
+                                    {
+                                        <option value="@etudiant.Id">@etudiant.Matricule - @etudiant.NomComplet</option>
+                                    }
+                                }
+                            </select>
+                            <span asp-validation-for="EtudiantId" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="ClasseId" class="control-label font-weight-bold"></label>
+                                    <select asp-for="ClasseId" class="form-control">
+                                        <option value="">-- Sélectionner une classe --</option>
+                                        @if (classes != null)
+                                        {
+                                            @foreach (var classe in classes)
+                                            {
+                                                <option value="@classe.Id">@classe.Libelle</option>
+                                            }
+                                        }
+                                    </select>
+                                    <span asp-validation-for="ClasseId" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label asp-for="AnneeScolaireId" class="control-label font-weight-bold"></label>
+                                    <select asp-for="AnneeScolaireId" class="form-control">
+                                        <option value="">-- Sélectionner une année scolaire --</option>
+                                        @if (anneesScolaires != null)
+                                        {
+                                            @foreach (var annee in anneesScolaires)
+                                            {
+                                                <option value="@annee.Id">@annee.Libelle</option>
+                                            }
+                                        }
+                                    </select>
+                                    <span asp-validation-for="AnneeScolaireId" class="text-danger"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group text-center">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-save"></i> Enregistrer
+                            </button>
+                            <button type="reset" class="btn btn-secondary btn-lg">
+                                <i class="fas fa-undo"></i> Réinitialiser
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        $(document).ready(function() {
+            $('.select2').select2({
+                theme: 'bootstrap4'
+            });
+            
+            // Date picker
+            $('#Date').datepicker({
+                format: 'yyyy-mm-dd',
+                autoclose: true,
+                todayHighlight: true,
+                language: 'fr'
+            });
+        });
+    </script>
+}
