@@ -25,7 +25,11 @@ app.MapControllerRoute(
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
-    db.Database.EnsureCreated();  // Cette ligne crée la DB si elle n'existe pas
+    // Supprime la base si elle existe
+    db.Database.EnsureDeleted();
+    
+    // Recrée la base avec les nouvelles données
+    db.Database.EnsureCreated();
 }
 
 app.Run();

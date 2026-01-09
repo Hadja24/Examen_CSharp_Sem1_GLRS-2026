@@ -59,3 +59,4 @@ C:\Users\user\Documents\C#\Examen_CSharp_Sem1\WebAppInscription\obj\Debug\net8.0
 C:\Users\user\Documents\C#\Examen_CSharp_Sem1\WebAppInscription\obj\Debug\net8.0\WebAppInscription.pdb
 C:\Users\user\Documents\C#\Examen_CSharp_Sem1\WebAppInscription\obj\Debug\net8.0\WebAppInscription.genruntimeconfig.cache
 C:\Users\user\Documents\C#\Examen_CSharp_Sem1\WebAppInscription\obj\Debug\net8.0\ref\WebAppInscription.dll
+C:\Users\user\Documents\C#\Examen_CSharp_Sem1\WebAppInscription\obj\Debug\net8.0\WebAppInscription.sourcelink.json

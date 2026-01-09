@@ -54,7 +54,7 @@ namespace WebAppInscription.Data
                     Code = "2024-2025", 
                     Libelle = "Année scolaire 2024-2025",
                     Statut = Statut.CLOTUREE
-                }
+                },
                 new AnneeScolaire 
                 { 
                     Id = 3, 
@@ -67,19 +67,19 @@ namespace WebAppInscription.Data
             modelBuilder.Entity<Classe>().HasData(
                 new Classe { Id = 1, Code = "CA123", Libelle = "MOSIEF" },
                 new Classe { Id = 2, Code = "CA234", Libelle = "EMAIE" },
-                new Classe { Id = 3, Code = "4ème", Libelle = "Quatrième" },
-                new Classe { Id = 4, Code = "3ème", Libelle = "Troisième" },
-                new Classe { Id = 5, Code = "2nde", Libelle = "Seconde" },
-                new Classe { Id = 6, Code = "1ère", Libelle = "Première" },
-                new Classe { Id = 7, Code = "Tle", Libelle = "Terminale" }
+                new Classe { Id = 3, Code = "CA456", Libelle = "GLRS" },
+                new Classe { Id = 4, Code = "CA567", Libelle = "ETSE" },
+                new Classe { Id = 5, Code = "CA459", Libelle = "IAGE A" },
+                new Classe { Id = 6, Code = "CA899", Libelle = "IAGE B" },
+                new Classe { Id = 7, Code = "CA346", Libelle = "TTL" }
             );
 
             modelBuilder.Entity<Etudiant>().HasData(
-                new Etudiant { Id = 1, Matricule = "ET001", Nom = "Dupont", Prenom = "Jean" },
-                new Etudiant { Id = 2, Matricule = "ET002", Nom = "Martin", Prenom = "Marie" },
-                new Etudiant { Id = 3, Matricule = "ET003", Nom = "Durand", Prenom = "Pierre" },
-                new Etudiant { Id = 4, Matricule = "ET004", Nom = "Leroy", Prenom = "Sophie" },
-                new Etudiant { Id = 5, Matricule = "ET005", Nom = "Moreau", Prenom = "Thomas" }
+                new Etudiant { Id = 1, Matricule = "ET001", Nom = "BAH", Prenom = "Hadja Oumou Koultoumi" },
+                new Etudiant { Id = 2, Matricule = "ET002", Nom = "GUEYE", Prenom = "Mame Khary" },
+                new Etudiant { Id = 3, Matricule = "ET003", Nom = "BA", Prenom = "Dieynaba" },
+                new Etudiant { Id = 4, Matricule = "ET004", Nom = "DIAGNE", Prenom = "Marie" },
+                new Etudiant { Id = 5, Matricule = "ET005", Nom = "NDOYE", Prenom = "Ndeye Oumy" }
             );
         }
     }

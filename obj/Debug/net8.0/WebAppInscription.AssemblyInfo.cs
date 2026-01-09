@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WebAppInscription")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+de19e7b62883396fb52b71a8b38e5f76ea947c83")]
 [assembly: System.Reflection.AssemblyProductAttribute("WebAppInscription")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WebAppInscription")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
